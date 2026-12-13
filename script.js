@@ -28,3 +28,66 @@
     if (button) filter(button.dataset.filter);
   });
 })();
+
+// Fit the portrait's lower edge to the actual text lines, keeping its responsive width.
+(() => {
+  const copy = document.querySelector('.intro .about-copy');
+  const portrait = copy?.querySelector('.portrait');
+  if (!portrait) return;
+  const paragraphs = [...copy.querySelectorAll('p')];
+  const ranges = paragraphs.map(p => {
+    const range = document.createRange();
+    range.selectNodeContents(p);
+    return range;
+  });
+  let lastWidth = 0;
+  let frame = 0;
+
+  function fitPortrait() {
+    // Allow a modest crop in either direction, rather than adding a whole blank line.
+    const width = portrait.getBoundingClientRect().width;
+    if (!width) return;
+    // Keep the whole source height: the frame can crop only the left/right edges.
+    const sourceWidth = portrait.naturalWidth || Number(portrait.getAttribute('width'));
+    const sourceHeight = portrait.naturalHeight || Number(portrait.getAttribute('height'));
+    const border = width - portrait.clientWidth;
+    const min = Math.ceil((width - border) * sourceHeight / sourceWidth + border);
+    const max = Math.round(width * 1.32);
+    const targetGap = 14;
+    const preferred = Math.round(width * .8);
+    let best = { height: preferred, score: Infinity };
+    function test(height) {
+      portrait.style.height = height + 'px';
+      const image = portrait.getBoundingClientRect();
+      let gap = Infinity;
+      for (const range of ranges) {
+        for (const line of range.getClientRects()) {
+          if (line.right > image.left + 3 && line.top >= image.bottom - 1) {
+            gap = Math.min(gap, line.top - image.bottom);
+          }
+        }
+      }
+      // Prefer an even gap; favor a slightly wider frame when alternatives are similar.
+      const score = Math.abs(gap - targetGap) + Math.abs(height - preferred) * .16;
+      if (score < best.score) best = { height, score };
+    }
+    test(preferred);
+    for (let height = min; height <= max; height += 3) test(height);
+    const coarse = best.height;
+    for (let height = Math.max(min, coarse - 2); height <= Math.min(max, coarse + 2); height++) test(height);
+    portrait.style.height = best.height + 'px';
+  }
+
+  function schedule(force = false) {
+    const width = copy.getBoundingClientRect().width;
+    if (!force && Math.abs(width - lastWidth) < .5) return;
+    lastWidth = width;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(fitPortrait);
+  }
+  fitPortrait();
+  lastWidth = copy.getBoundingClientRect().width;
+  if ('ResizeObserver' in window) new ResizeObserver(() => schedule()).observe(copy);
+  else window.addEventListener('resize', () => schedule());
+  document.fonts?.ready.then(() => schedule(true));
+})();
