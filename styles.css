@@ -97,3 +97,28 @@ footer { color: var(--muted); margin-top: 52px; font-size: 12px; }
   .year-group + .year-group { margin-top: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition: none !important; } }
+
+/* A small nod to the original ul4.cc palette. */
+.wordmark { position: relative; display: inline-block; color: var(--text); text-decoration: none; transition: color .22s ease; }
+.wordmark::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: #F8B62D; transform: scaleX(0); transform-origin: left; transition: transform .28s cubic-bezier(.2,.7,.25,1); pointer-events: none; }
+.wordmark:hover, .wordmark:focus-visible, .wordmark:active { color: #F8B62D; }
+.wordmark:hover::after, .wordmark:focus-visible::after, .wordmark:active::after { transform: scaleX(1); }
+.wordmark:focus-visible { outline: 2px solid #F8B62D; outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .wordmark, .wordmark::after { transition: none; } }
+
+/* Echo the brand hover on every ordinary link. */
+a[href]:not(.wordmark) {
+  background-image: linear-gradient(#F8B62D, #F8B62D);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 1px;
+  transition: color .22s ease, background-size .28s cubic-bezier(.2,.7,.25,1), border-color .22s ease, text-decoration-color .22s ease;
+}
+a[href]:not(.wordmark):is(:hover, :focus-visible, :active) {
+  color: #F8B62D;
+  border-color: transparent;
+  text-decoration-color: transparent;
+  background-size: 100% 1px;
+}
+a[href]:not(.wordmark):focus-visible { outline: 2px solid #F8B62D; outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { a[href]:not(.wordmark) { transition: none; } }
