@@ -122,3 +122,21 @@ a[href]:not(.wordmark):is(:hover, :focus-visible, :active) {
 }
 a[href]:not(.wordmark):focus-visible { outline: 2px solid #F8B62D; outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) { a[href]:not(.wordmark) { transition: none; } }
+
+/* Keep mobile browsers from restyling automatically detected data. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a[x-apple-data-detectors], a[href^="x-apple-data-detectors:"] {
+  color: inherit !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-decoration: none !important;
+  background: none !important;
+  border: 0 !important;
+  pointer-events: none;
+  cursor: inherit;
+}
+
+/* Draw the external-link arrow with CSS instead of a Unicode emoji glyph. */
+.link-arrow { position: relative; display: inline-block; width: .7em; height: .7em; margin-left: .35em; vertical-align: .04em; flex: none; }
+.link-arrow::before { content: ""; position: absolute; width: .42em; height: .42em; top: 0; right: 0; border-top: 1px solid currentColor; border-right: 1px solid currentColor; }
+.link-arrow::after { content: ""; position: absolute; width: .86em; height: 1px; background: currentColor; top: 50%; left: -.07em; transform: rotate(-45deg); }
