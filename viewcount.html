@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, address=no, email=no, date=no, url=no">
+<meta name="theme-color" content="#0a0a09">
+<meta name="description" content="ul4.cc 的腳印與觀看紀錄運作原理。">
+<title>關於腳印 — Alvin Chen.</title>
+<link rel="stylesheet" href="styles.css?v=20261215-paw3">
+<script src="script.js?v=20261215-paw3" defer></script>
+</head>
+<body>
+<header class="shell site-header"><a class="wordmark" href="https://ul4.cc" aria-label="ul4.cc 首頁">ul<span class="mono">4</span>.cc</a></header>
+<main class="shell info-page">
+  <h1>關於腳印。</h1>
+  <div class="info-copy">
+    <p>我想知道有沒有人來過這裡，但要在主動<strong>點擊連結</strong>後才會回傳紀錄。該原理參考於我的高中學長 ltlnx 個人網站使用的<a href="https://ltlnx.tw/viewcount.html" target="_blank" rel="noopener noreferrer">紀錄方式</a>，感謝他。</p>
+    <p>另外（是不太重要的資訊），我們高中的時候會一起在教室後面刷機、玩電腦，還有看美秀集團 <a href="https://youtu.be/_lmmLYu1SHA?list=RD_lmmLYu1SHA" target="_blank" rel="noopener noreferrer">《八寶山》演唱會</a> 的影片。</p>
+    <h2>腳印是怎麼留下的？</h2>
+    <p>點擊連結後，瀏覽器才會向我的 GoatCounter （瀏覽紀錄服務）發出一個請求，並回傳一張 1×1 的 GIF，然後 GoatCounter 就會記錄下有一個人（或是一隻貓、一條吳郭魚，或是一架戰鬥機，whatever）來造訪過。</p>
+    <p>請求本身會帶有 IP 位址與瀏覽器提供的資訊，GoatCounter 可以據此產生瀏覽器、作業系統及大致地區等統計。但不會主動傳送你的個人隱私資訊，包括瀏覽來源、網址參數，或是你今天的午餐、悠遊卡餘額等等。</p>
+    <p>GoatCounter 不需要透過 Cookie 追蹤訪客；網站也沒有為腳印功能寫入本機儲存資料。統計結果不等於實際訪客人數，同一個人也可能在不同時間留下腳印。</p>
+    <h2>如果我不點呢？</h2>
+    <p>那就不會透過這個腳印功能送出任何觀看紀錄，也不影響你使用網站。一般網路服務及 Cloudflare 為提供網站連線而處理的請求資料，則和腳印計數是兩回事。</p>
+    <div class="footprint">
+      <p><button type="button" class="paw-button" id="leave-paw" data-count-path="/viewcount.html" data-count-title="關於腳印。" aria-describedby="paw-status"><span>留個腳印</span><svg class="paw-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="5.4" cy="8.9" rx="2.2" ry="3.2" transform="rotate(-24 5.4 8.9)"/><ellipse cx="10" cy="5.8" rx="2.1" ry="3.1" transform="rotate(-8 10 5.8)"/><ellipse cx="14.9" cy="5.9" rx="2.1" ry="3.1" transform="rotate(12 14.9 5.9)"/><ellipse cx="19.1" cy="9.4" rx="2.2" ry="3.2" transform="rotate(24 19.1 9.4)"/><path d="M12 10.5c-3.1 0-4.1 2.7-6.3 4.6-2 1.7-2.3 4.8.1 5.9 2 .9 4.1-.8 6.2-.8s4.2 1.7 6.2.8c2.4-1.1 2.1-4.2.1-5.9-2.2-1.9-3.2-4.6-6.3-4.6Z"/></svg></button>，讓我知道你看過。</p>
+      <p id="paw-status" class="paw-status" role="status" hidden></p>
+    </div>
+    <a class="info-back" href="./">← 返回首頁</a>
+  </div>
+  <footer class="site-footer">© LXXI STUDIO ・ 最後更新 <time datetime="2026-12-15" class="mono">2026/12/15</time></footer>
+</main>
+</body>
+</html>

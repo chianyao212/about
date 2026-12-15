@@ -143,3 +143,28 @@ a[x-apple-data-detectors], a[href^="x-apple-data-detectors:"] {
 .link-arrow { position: relative; display: inline-block; width: .7em; height: .7em; margin-left: .35em; vertical-align: .04em; flex: none; }
 .link-arrow::before { content: ""; position: absolute; width: .42em; height: .42em; top: 0; right: 0; border-top: 1px solid currentColor; border-right: 1px solid currentColor; }
 .link-arrow::after { content: ""; position: absolute; width: .86em; height: 1px; background: currentColor; top: 50%; left: -.07em; transform: rotate(-45deg); }
+
+/* A voluntary little footprint, using the original ul4.cc yellow. */
+.footprint { margin-top: 19px; font-size: 14px; color: var(--secondary); line-height: 1.8; }
+.paw-button { display: inline-flex; align-items: center; gap: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; vertical-align: baseline; transition: color .22s ease; }
+.paw-button:hover, .paw-button:focus-visible, .paw-button:active, .paw-button.is-stamped, .paw-button.is-sent { color: #F8B62D; }
+.paw-button:focus-visible { outline-color: #F8B62D; }
+.paw-button:disabled { cursor: default; }
+.paw-icon { display: inline-block; width: 0; height: 1.15em; flex: none; opacity: 0; }
+.paw-button.is-stamped .paw-icon { width: 1.15em; margin-inline-start: .3em; opacity: 1; animation: paw-stamp .38s cubic-bezier(.2,.7,.25,1); }
+@keyframes paw-stamp { 0% { transform: translateY(-.25em) scale(1.5) rotate(-12deg); opacity: 0; } 65% { transform: scale(.9) rotate(3deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.footprint sup { font-size: .7em; margin-left: .18em; line-height: 0; }
+.footprint sup a { text-decoration: none; color: var(--muted); }
+.paw-status { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.site-footer p + p { margin-top: 6px; }
+.site-footer #viewcount-note { scroll-margin-top: 20px; }
+.footer-separator { color: var(--line); }
+.info-page { max-width: 720px; padding-top: clamp(30px, 7vw, 90px); padding-bottom: 56px; }
+.info-page h1 { font-size: clamp(35px, 6vw, 58px); line-height: 1.15; letter-spacing: -.035em; }
+.info-copy { color: var(--secondary); margin-top: 30px; font-size: 16px; line-height: 1.85; }
+.info-copy p + p { margin-top: 1em; }
+.info-copy h2 { font-size: 23px; margin-top: 32px; margin-bottom: 12px; letter-spacing: -.025em; }
+.info-copy ul { padding-left: 1.4em; margin: 12px 0; }
+.info-copy a { overflow-wrap: anywhere; }
+.info-back { display: inline-block; margin-top: 34px; font-size: 14px; color: var(--secondary); }
+@media (prefers-reduced-motion: reduce) { .paw-button.is-stamped .paw-icon { animation: none; } }

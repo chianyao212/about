@@ -91,3 +91,48 @@
   else window.addEventListener('resize', () => schedule());
   document.fonts?.ready.then(() => schedule(true));
 })();
+
+// No analytics resource is requested until a visitor explicitly clicks.
+(() => {
+  const button = document.querySelector('#leave-paw');
+  const status = document.querySelector('#paw-status');
+  if (!button || !status) return;
+  let pending = false;
+  let sent = false;
+  function message(text) {
+    status.hidden = false;
+    status.textContent = text;
+  }
+  button.addEventListener('click', () => {
+    if (pending || sent) return;
+    button.classList.add('is-stamped');
+    if (location.hostname !== 'ul4.cc' && location.hostname !== 'www.ul4.cc') {
+      sent = true;
+      button.disabled = true;
+      return;
+    }
+    pending = true;
+    button.disabled = true;
+    message('布朗正在收腳印⋯');
+    const pixel = new Image();
+    pixel.referrerPolicy = 'no-referrer';
+    let done = false;
+    const finish = ok => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      pending = false;
+      sent = ok;
+      button.disabled = ok;
+      button.classList.toggle('is-sent', ok);
+      if (!ok) button.classList.remove('is-stamped');
+      message(ok ? '收到，謝謝你的腳印。' : '腳印暫時送不出去，晚點再試試。');
+    };
+    const timer = setTimeout(() => finish(false), 12000);
+    pixel.onload = () => finish(true);
+    pixel.onerror = () => finish(false);
+    const url = new URL('https://stats.ul4.cc/count');
+    url.search = new URLSearchParams({ p: button.dataset.countPath || '/', t: button.dataset.countTitle || 'Alvin Chen. — About', rnd: String(Date.now()) });
+    pixel.src = url.href;
+  });
+})();
